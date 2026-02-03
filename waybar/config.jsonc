@@ -1,0 +1,164 @@
+{
+  "layer": "top",
+  "position": "top",
+  "height": 45,
+  "modules-left": [
+    "hyprland/workspaces",
+    "tray",
+    "mpris"
+  ],
+  "modules-center": [
+    "clock"
+  ],
+  "modules-right": [
+    "network",
+    "bluetooth",
+    "battery",
+    "pulseaudio",
+    "cpu",
+    "memory",
+    "custom/notification"
+  ],
+  "hyprland/workspaces": {
+    "disable-scroll": true,
+    "sort-by-name": true,
+    "format": "{name}"
+  },
+  "mpris": {
+    "format": "{player_icon} {title} - {artist}",
+    "format-paused": "{status_icon} {title} - {artist}",
+    "player-icons": {
+      "default": "",
+      "spotify": "",
+      "firefox": "",
+      "Lollypop": "",
+      "kdeconnect": "",
+      "chromium": " "
+    },
+    "status-icons": {
+      "paused": "",
+      "stopped": ""
+    },
+    "title-len": 30,
+    "artist-len": 20,
+    "interval": 1
+  },
+  "cpu": {
+    "states": {
+      "fine": 0,
+      "warning": 50,
+      "critical": 75
+    },
+    "interval": 5,
+    "format": " {usage}%",
+    "max-length": 10
+  },
+  "memory": {
+    "states": {
+      "fine": 0,
+      "warning": 50,
+      "critical": 75
+    },
+    "interval": 5,
+    "format": " {}%",
+    "max-length": 10,
+    "tooltip-format": "Memory:\t{percentage}% @ {used}GiB / {total}GiB\nSwap:\t{swapPercentage}% @ {swapUsed}GiB / {swapTotal}GiB"
+  },
+  "network": {
+    "format": " {ifname}",
+    "format-wifi": " {essid}",
+    "format-ethernet": "󰀂 ",
+    "format-disconnected": " ",
+    "tooltip-format": "{ifname}",
+    "tooltip-format-wifi": "{essid} ({frequency}G)\t{signalStrength}% {signaldBm}dBm\nIP:\t\t{ipaddr}/{cidr}\nGateway:\t{gwaddr}\nSubnet:\t\t{netmask}\nUpload:\t\t{bandwidthUpBytes}\nDownload:\t{bandwidthDownBytes}",
+    "tooltip-format-ethernet": "{ifname}\nIP:\t\t{ipaddr}/{cidr}\nGateway:\t{gwaddr}\nSubnet:\t\t{netmask}",
+    "tooltip-format-disconnected": "Disconnected",
+    "max-length": 15,
+    "on-click": "nm-connection-editor",
+    "family": "ipv4",
+    "interval": 5
+  },
+  "bluetooth": {
+    "format": "",
+    "format-connected": " {num_connections} connected",
+    "tooltip-format": "{controller_alias}:\t{controller_address}\nConnected:\t{num_connections}",
+    "tooltip-format-connected": "{controller_alias}:\t{controller_address}\nConnected:\t{num_connections}\n\n{device_enumerate}",
+    "tooltip-format-enumerate-connected": "{device_alias}:\t{device_address}",
+    "tooltip-format-enumerate-connected-battery": "{device_alias}: \t{device_address}  {device_battery_percentage}%",
+    "on-click": "blueberry"
+  },
+  "battery": {
+    "states": {
+      "warning": 25,
+      "critical": 15
+    },
+    "tooltip-format": "Status:\t\t{timeTo}\nCapacity:\t{capacity}%\nDrawing:\t{power}w\nCycles: \t{cycles}\nHealth: \t{health}%",
+    "format": "{icon} {capacity}%",
+    "format-charging": " {capacity}%",
+    "format-plugged": " {capacity}%",
+    "format-alt": "{icon} {time} @ {power}w",
+    "format-icons": [
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "interval": 5
+  },
+  "tray": {
+    "icon-size": 16,
+    "spacing": 15
+  },
+  "pulseaudio": {
+    "tooltip": false,
+    "scroll-step": 5,
+    "format": "{icon}  {volume}%",
+    "format-muted": "󰝟 Muted",
+    "format-icons": {
+      "default": [
+        "󰖁",
+        "",
+        "",
+        ""
+      ]
+    },
+    "on-click": "pactl set-sink-mute @DEFAULT_SINK@ toggle"
+  },
+  "idle_inhibitor": {
+    "format": "{icon}",
+    "tooltip-format-activated": "Caffeine {status}",
+    "tooltip-format-deactivated": "Caffeine {status}",
+    "format-icons": {
+      "activated": "",
+      "deactivated": ""
+    }
+  },
+  "custom/notification": {
+    "tooltip": false,
+    "format": "{icon}",
+    "format-icons": {
+      "notification": "",
+      "none": "",
+      "dnd-notification": "",
+      "dnd-none": "",
+      "inhibited-notification": "",
+      "inhibited-none": "",
+      "dnd-inhibited-notification": "",
+      "dnd-inhibited-none": ""
+    },
+    "return-type": "json",
+    "exec-if": "which swaync-client",
+    "exec": "swaync-client -swb",
+    "on-click": "swaync-client -t -sw",
+    "on-click-right": "swaync-client -d -sw",
+    "escape": true
+  },
+  "clock": {
+    "interval": 1,
+    "timezone": "Asia/Taipei",
+    "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>",
+    "format-alt": " {:%d/%m/%Y}",
+    "format": " {:%H:%M:%S}"
+  }
+}

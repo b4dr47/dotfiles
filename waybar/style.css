@@ -1,0 +1,137 @@
+@import "tokyo.css";
+
+* {
+  font-family: "JetBrainsMono Nerd Font";
+  font-size: 13px;
+  min-height: 0;
+}
+
+#waybar {
+  background: @base; 
+  color: @text;
+}
+
+/* === modules-left === */
+#workspaces {
+  border-radius: 5px;
+  margin-top: 8px;
+  margin-bottom: 8px;
+  margin-left: 0.5rem;
+  margin-right: 0.2rem;
+}
+
+#workspaces button {
+  color: @lavender;
+  border-radius: 10px;
+  margin-left: 0.2rem;
+  margin-right: 0.2rem;
+  padding: 0.4rem 8px;
+}
+
+#workspaces button.active {
+  background: @surface1;
+  color: @blue;
+}
+
+#workspaces button:hover {
+  color: @text;
+  background: @overlay1;
+}
+
+#mpris,
+#clock,
+#custom-lock,
+#custom-notification,
+#idle_inhibitor,
+#tray {
+  background: @surface1;
+  border-radius: 10px;
+  padding: 0.5rem 1rem;
+  margin: 8px 0px;
+}
+
+#mpris {
+  color: @mauve;
+  margin-left: 1rem;
+}
+
+#mpris.chromium { color: @blue; }
+#mpris.firefox { color: @maroon; }
+#mpris.kdeconnect { color: @teal; }
+#mpris.Lollypop { color: @pink; }
+#mpris.spotify { color: @green; }
+
+#cpu,
+#memory,
+#network,
+#pulseaudio,
+#bluetooth,
+#battery {
+  background: @surface1;
+  padding: 0.5rem 0.7rem;
+  margin: 8px 0px;
+  font-size: 12px;
+}
+
+/* === modules-center === */
+#window {
+  border-radius: 5px;
+  background-color: transparent;
+  font-weight: bold;
+}
+
+/* === modules-right === */
+#network.disabled,
+#network.disconnected,
+#bluetooth.disabled,
+#bluetooth.off,
+#cpu.critical,
+#memory.critical,
+#pulseaudio.muted,
+#pulseaudio.on-click,
+#battery.critical:not(.charging) {
+  color: @red;
+}
+
+#cpu.fine,
+#memory.fine,
+#bluetooth.connected {
+  color: @green;
+}
+
+#battery {
+  margin-right: 0.8rem;
+}
+
+#battery.charging {
+  color: @lavender;
+}
+
+#battery.warning:not(.charging),
+#cpu.warning,
+#memory.warning {
+  color: @yellow;
+}
+
+#custom-notification {
+  color: @lavender;
+}
+
+#clock {
+  color: @sky;
+}
+
+#memory {
+  border-radius: 0 10px 10px 0;
+  margin-right: 0.5rem;
+}
+#network {
+  border-radius: 10px 0 0 10px;
+}
+
+/* === Misc === */
+#custom-power {
+  margin-right: 1rem;
+  border-radius: 0 5px 5px 0;
+  color: @red;
+}
